@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "memforge"
+version = "0.1.0"
+description = "Convert business documents into structured AI memory files"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12",
+    "anthropic>=0.25",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "markdownify>=0.12",
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "jinja2>=3.1",
+    "rich>=13.0",
+]
+
+[project.scripts]
+memforge = "memforge.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.12",
+]
